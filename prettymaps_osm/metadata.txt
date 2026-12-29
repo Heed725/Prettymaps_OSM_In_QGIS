@@ -1,0 +1,19 @@
+[general]
+name=Prettymaps OSM
+qgisMinimumVersion=3.22
+qgisMaximumVersion=4.99
+description=Style OpenStreetMap layers with prettymaps-inspired colours, and download the data to go with them.
+about=Applies one of three prettymaps-inspired styles (Prettymaps, Prettymaps 2, Green-Grey) to OSM polygon and line layers, such as those from QuickOSM, Overpass or an .osm file. It can also download OSM data around a point from an Overpass server and style it in one step. Both tools are Processing algorithms, so they work in batch mode and models. Map data: (c) OpenStreetMap contributors.
+version=1.0.0
+author=Hemed Lungo
+email=Heed725@users.noreply.github.com
+homepage=https://github.com/Heed725/Prettymaps_OSM_In_QGIS
+repository=https://github.com/Heed725/Prettymaps_OSM_In_QGIS
+tracker=https://github.com/Heed725/Prettymaps_OSM_In_QGIS/issues
+tags=openstreetmap,osm,style,cartography,prettymaps,overpass
+category=Vector
+icon=icon.svg
+hasProcessingProvider=yes
+experimental=False
+deprecated=False
+changelog=1.0.0 - First plugin release, built from the Prettymaps Processing scripts.

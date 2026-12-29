@@ -15,7 +15,7 @@ Create beautiful, artistic maps in QGIS using OpenStreetMap data with prettymaps
 
 ## 🎨 Overview
 
-This QGIS Processing Script applies the aesthetic styling from the popular [prettymaps](https://github.com/marceloprates/prettymaps) Python library directly within QGIS. Style OpenStreetMap data from any location with a beautiful color palette featuring:
+This QGIS plugin applies the aesthetic styling from the popular [prettymaps](https://github.com/marceloprates/prettymaps) Python library directly within QGIS. Style OpenStreetMap data from any location with a beautiful color palette featuring:
 
 - 🏢 **Buildings**: Three-color rotating palette (yellow, orange, red)
 - 🌳 **Green Spaces**: Parks, gardens, forests in natural greens
@@ -23,75 +23,67 @@ This QGIS Processing Script applies the aesthetic styling from the popular [pret
 - 🛣️ **Streets**: Hierarchical road styling with varying widths
 - 🅿️ **Plazas & Pedestrian Areas**: Public spaces in cream tones
 
+## 🖼️ Examples
+
+| Central Park, Prettymaps style | Central Park, Green-Grey style |
+|:---:|:---:|
+| ![Central Park in the Prettymaps style](images/central_park_prettymaps.jpg) | ![Central Park in the Green-Grey style](images/central_park_green_grey.jpg) |
+
+| Central Paris | Place Saint-Sulpice, Paris |
+|:---:|:---:|
+| ![Central Paris in the Prettymaps style](images/paris_prettymaps.jpg) | ![Place Saint-Sulpice in the Prettymaps style](images/paris_saint_sulpice.jpg) |
+
+Map data © OpenStreetMap contributors. The Central Park and central Paris maps were cropped to a circle separately; the plugin does not crop. Central Park uses [2015 data](https://github.com/fogleman/Manhattan). The central Paris map uses a [simplified extract](https://github.com/KiK0S/paris-map-template) that leaves out buildings with no recorded height, so some blocks look empty.
+
 ## ✨ Features
 
 - **Universal Compatibility**: Works with OSM data from any location worldwide
 - **Comprehensive Coverage**: Styles 40+ different OSM feature types
-- **Easy to Use**: Simple Processing Algorithm with dropdown menus
+- **Three Styles**: Prettymaps, Prettymaps 2 (adds beaches and farmland) and Green-Grey (adds railways)
+- **Built-in Download**: Fetch OSM data around a point and style it in one step
+- **Easy to Use**: Works from the Plugins menu or the Processing Toolbox, including batch mode and models
 - **Customizable**: Built on QGIS rule-based rendering for easy tweaking
 - **Professional Output**: Publication-ready cartographic styling
 
 ## 📋 Requirements
 
-- QGIS 3.x or higher
-- QuickOSM plugin (optional, for downloading OSM data)
-- OpenStreetMap data (polygon and line layers)
+- QGIS 3.22 or higher (tested on 3.34; QGIS 4 is not tested yet)
+- An internet connection, if you use the download tool
 
 ## 🚀 Installation
 
-### Method 1: Add to Processing Scripts
-
-1. Download `style_osm_prettymaps.py`
-2. Copy to your QGIS scripts folder:
-   - **Windows**: `C:\Users\<username>\AppData\Roaming\QGIS\QGIS3\profiles\default\processing\scripts`
-   - **Mac**: `~/Library/Application Support/QGIS/QGIS3/profiles/default/processing/scripts`
-   - **Linux**: `~/.local/share/QGIS/QGIS3/profiles/default/processing/scripts`
-3. Restart QGIS or reload Processing scripts
-
-### Method 2: Create from Script Editor
-
-1. Open QGIS Processing Toolbox (`Processing → Toolbox`)
-2. Click the Python icon at the top
-3. Select `Create New Script from Template`
-4. Replace content with the script
-5. Save with a meaningful name
+1. Download [`prettymaps_osm.zip`](prettymaps_osm.zip). Do not unzip it.
+2. In QGIS, open `Plugins → Manage and Install Plugins → Install from ZIP`.
+3. Choose the file and click **Install Plugin**.
 
 ## 📖 Usage
 
-### Step 1: Get OSM Data
+### Download OSM data and style it
 
-#### Option A: Using QuickOSM Plugin
-1. Install QuickOSM plugin: `Plugins → Manage and Install Plugins → QuickOSM`
-2. Open QuickOSM: `Vector → QuickOSM → QuickOSM`
-3. Use the provided Overpass query or build your own
-4. Download data for your area of interest
+1. Centre the QGIS map on your area.
+2. Open `Plugins → Prettymaps OSM → Download OSM data and style it…`.
+3. Check the centre point, then set the radius and style.
+4. Click **Run**. The layers are added already styled.
 
-#### Option B: Using Overpass Turbo
-1. Visit [Overpass Turbo](https://overpass-turbo.eu/)
-2. Use the provided query template (see `overpass_query.xml`)
-3. Export as GeoJSON or GPX
-4. Load into QGIS
+For example, for Central Park use centre `-73.968285,40.785091 [EPSG:4326]` and radius `2800`. If the server is busy or times out, use a smaller radius or set another Overpass server under **Advanced Parameters**.
 
-#### Option C: Using Shapefiles
-- Use pre-downloaded OSM shapefiles
-- Ensure they contain standard OSM tags
+### Style layers you already have
 
-### Step 2: Run the Styling Algorithm
+1. Load OSM polygon and line layers, for example from [QuickOSM](https://plugins.qgis.org/plugins/QuickOSM/), [Overpass Turbo](https://overpass-turbo.eu/), or an `.osm` or `.pbf` file.
+2. Open `Plugins → Prettymaps OSM → Style OSM layers…`.
+3. Choose a style and a polygon layer, a line layer, or both.
+4. Click **Run**. This replaces each layer's current style.
 
-1. Open Processing Toolbox: `Processing → Toolbox`
-2. Navigate to: `Scripts → Cartography → Style OSM Map (Prettymaps)`
-3. Select your **polygon layer** (buildings, parks, water)
-4. Select your **line layer** (streets, roads)
-5. Click **Run**
+Layers need OSM tag columns such as `building`, `landuse`, `natural`, `leisure` and `highway`.
 
-### Step 3: Customize (Optional)
+### Good to know
 
-- Open Layer Properties to adjust colors
-- Modify line widths for different scales
-- Add additional rules for specific features
-- Export as styled layer file (.qml) for reuse
+- The sea shows as the background colour, because OSM stores coastlines as lines rather than water areas.
+- Cemeteries, sports pitches, wetlands and swimming pools have no colour yet.
 
 ## 🗺️ Example Overpass Query
+
+You only need this if you download the data yourself. The plugin builds its own query.
 
 ```xml
 [out:xml][timeout:25];
@@ -126,6 +118,8 @@ Replace `40.758,-73.9855` with your coordinates and `1100` with your desired rad
 
 ## 🎨 Styled Features
 
+These are the colours of the Prettymaps style.
+
 ### Polygon Features
 | Feature Type | OSM Tags | Color |
 |-------------|----------|-------|
@@ -146,32 +140,33 @@ Replace `40.758,-73.9855` with your coordinates and `1100` with your desired rad
 
 ## 🛠️ Customization
 
-### Modify Colors
-Edit the `colors` dictionary in the script:
+Colours, line widths and tags are all in [`prettymaps_osm/styles.py`](prettymaps_osm/styles.py). Edit that file in your installed plugin folder, then restart QGIS.
+
+To change a colour, edit its value:
 
 ```python
-colors = {
-    'background': '#F2F4CB',  # Canvas background
-    'green': '#D0F1BF',       # Parks and green spaces
-    'forest': '#64B96A',      # Forests
-    'water': '#a1e3ff',       # Water bodies
-    'streets': '#2F3737',     # All streets
-    'building_palette': ['#FFC857', '#E9724C', '#C5283D'],  # Buildings
-    'edge': '#2F3737'         # Outline color
-}
+_area('Water', WATER, '#a1e3ff'),
 ```
 
-### Add New Feature Types
-Extend the filter conditions in `style_polygons()` or `style_lines()`:
+To style another tag, add it to a group. The download tool requests it automatically:
 
 ```python
-# Add new green space types
-green_conditions = [
-    '"landuse" = \'grass\'',
-    '"leisure" = \'park\'',
-    '"your_tag" = \'your_value\''  # Add your custom tag
-]
+GREEN = {'landuse': ['grass', 'meadow', 'recreation_ground', 'cemetery'],
+         'leisure': ['park', 'garden'],
+         'natural': ['island', 'wood', 'grassland']}
 ```
+
+## 📁 Repository Contents
+
+| Path | What it is |
+|------|------------|
+| `prettymaps_osm.zip` | The plugin, ready to install |
+| `prettymaps_osm/` | Plugin source code |
+| `Prettymaps_processing.py`, `Prettymaps_processing_2.py`, `Green-Grey.py` | The original Processing scripts, which the plugin replaces |
+| `*.txt` | Example Overpass queries and tag notes |
+| `images/` | Example maps |
+
+After changing the source, rebuild the ZIP with `zip -r prettymaps_osm.zip prettymaps_osm`.
 
 ## 📚 Resources
 
@@ -187,7 +182,8 @@ Contributions are welcome! Please feel free to submit a Pull Request. Some ideas
 - Additional color schemes
 - More OSM feature types
 - Export templates for different scales
-- Batch processing capabilities
+- Colours for cemeteries, pitches, wetlands and pools
+- An option to crop the map to a circle
 - Integration with other mapping styles
 
 ## 📄 License
